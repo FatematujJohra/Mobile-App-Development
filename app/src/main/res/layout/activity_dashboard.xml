@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center"
+    android:background="@color/app_background">
+
+    <!-- 1. Rating, Animation & Video  -->
+    <Button
+        android:id="@+id/btnFeature1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1. Rating, Animation and Video"
+        android:layout_marginBottom="15dp"
+        android:padding="12dp" />
+
+    <!-- 2. Maps (WebView)  -->
+    <Button
+        android:id="@+id/btnFeatureMap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="2. Google Maps (WebView)"
+        android:layout_marginBottom="15dp"
+        android:padding="12dp" />
+
+    <!-- 3. GraphQL / API -->
+    <Button
+        android:id="@+id/btnFeatureGraphQL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="3. GraphQL"
+        android:layout_marginBottom="15dp"
+        android:padding="12dp" />
+
+</LinearLayout>

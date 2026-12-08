@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_title"
+        android:textColor="@color/text_accent"
+        android:textSize="27sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/settingsLanguageButton"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#E8E5FF"
+        android:text="@string/settings_language"
+        android:textAllCaps="false"
+        android:textColor="#6246C7"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/settingsFontButton"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#DDF5E8"
+        android:text="@string/settings_font"
+        android:textAllCaps="false"
+        android:textColor="#21845B"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/applyFontButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="@color/community_header"
+        android:text="@string/apply_font"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/settingsThemeButton"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#E8E5FF"
+        android:text="@string/settings_theme"
+        android:textAllCaps="false"
+        android:textColor="#6246C7"
+        android:textSize="16sp" />
+
+</LinearLayout>

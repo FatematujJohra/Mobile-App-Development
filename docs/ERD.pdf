@@ -1,0 +1,106 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 900 640] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4253 >>
+stream
+0.23 0.16 0.45 rg BT /F2 18 Tf 38 604 Td (AI Diet and Health Monitoring - Firestore ERD) Tj ET
+0.12 0.12 0.18 rg BT /F1 9 Tf 38 585 Td (Logical data model; nested Firestore collections are shown as related entities.) Tj ET
+0.43 0.42 0.5 RG 1.2 w 220 481 m 280 481 l S
+0.25 0.24 0.32 rg BT /F1 8 Tf 235 488 Td (1 : 1) Tj ET
+0.43 0.42 0.5 RG 1.2 w 220 443 m 280 363 l S
+0.25 0.24 0.32 rg BT /F1 8 Tf 238 405 Td (1 : 1) Tj ET
+0.43 0.42 0.5 RG 1.2 w 120 400 m 120 301 l S
+0.25 0.24 0.32 rg BT /F1 8 Tf 127 346 Td (1 : many) Tj ET
+0.43 0.42 0.5 RG 1.2 w 220 520 m 520 520 l S
+0.25 0.24 0.32 rg BT /F1 8 Tf 350 527 Td (1 : many) Tj ET
+0.43 0.42 0.5 RG 1.2 w 700 477 m 720 477 l S
+0.25 0.24 0.32 rg BT /F1 8 Tf 688 487 Td (1 : many) Tj ET
+0.43 0.42 0.5 RG 1.2 w 610 445 m 610 306 l S
+0.25 0.24 0.32 rg BT /F1 8 Tf 617 369 Td (1 : many) Tj ET
+0.43 0.42 0.5 RG 1.2 w 220 425 m 520 260 l S
+0.25 0.24 0.32 rg BT /F1 8 Tf 350 334 Td (1 : many) Tj ET
+0.43 0.42 0.5 RG 1.2 w 220 407 m 280 157 l S
+0.25 0.24 0.32 rg BT /F1 8 Tf 231 278 Td (1 : 0..1) Tj ET
+0.86 0.83 0.96 rg 40 470 180 24 re f
+0.86 0.85 0.9 RG 1 w 40 400 180 94 re S
+0.23 0.16 0.45 rg BT /F2 11 Tf 49 478 Td (users) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 49 457 Td (PK uid) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 49 442 Td (username, email \(unique\)) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 49 427 Td (phone, emailVerified) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 49 412 Td (name, createdAt) Tj ET
+0.86 0.83 0.96 rg 280 480 180 24 re f
+0.86 0.85 0.9 RG 1 w 280 440 180 64 re S
+0.23 0.16 0.45 rg BT /F2 11 Tf 289 488 Td (usernames) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 289 467 Td (PK username) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 289 452 Td (FK uid -> users.uid) Tj ET
+0.86 0.83 0.96 rg 280 365 180 24 re f
+0.86 0.85 0.9 RG 1 w 280 310 180 79 re S
+0.23 0.16 0.45 rg BT /F2 11 Tf 289 373 Td (health profile \(local\)) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 289 352 Td (PK/FK uid -> users.uid) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 289 337 Td (height, weight, sex) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 289 322 Td (activityLevel, calorieGoal) Tj ET
+0.86 0.83 0.96 rg 40 245 180 24 re f
+0.86 0.85 0.9 RG 1 w 40 190 180 79 re S
+0.23 0.16 0.45 rg BT /F2 11 Tf 49 253 Td (food entries \(local\)) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 49 232 Td (PK entryId) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 49 217 Td (date, name, meal) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 49 202 Td (calories, carbs, protein, fat) Tj ET
+0.86 0.83 0.96 rg 520 510 180 24 re f
+0.86 0.85 0.9 RG 1 w 520 440 180 94 re S
+0.23 0.16 0.45 rg BT /F2 11 Tf 529 518 Td (communityPosts) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 529 497 Td (PK postId) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 529 482 Td (FK uid -> users.uid) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 529 467 Td (username, text, imageUrl) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 529 452 Td (createdAt) Tj ET
+0.86 0.83 0.96 rg 720 510 160 24 re f
+0.86 0.85 0.9 RG 1 w 720 440 160 94 re S
+0.23 0.16 0.45 rg BT /F2 11 Tf 729 518 Td (comments \(subcollection\)) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 729 497 Td (PK commentId) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 729 482 Td (FK postId -> communityPosts) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 729 467 Td (FK uid -> users.uid) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 729 452 Td (text, createdAt) Tj ET
+0.86 0.83 0.96 rg 520 275 180 24 re f
+0.86 0.85 0.9 RG 1 w 520 220 180 79 re S
+0.23 0.16 0.45 rg BT /F2 11 Tf 529 283 Td (reactions \(subcollection\)) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 529 262 Td (PK/FK uid -> users.uid) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 529 247 Td (FK postId -> communityPosts) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 529 232 Td (reaction, updatedAt) Tj ET
+0.86 0.83 0.96 rg 280 165 180 24 re f
+0.86 0.85 0.9 RG 1 w 280 110 180 79 re S
+0.23 0.16 0.45 rg BT /F2 11 Tf 289 173 Td (appRatings) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 289 152 Td (PK/FK uid -> users.uid) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 289 137 Td (rating \(1..5\), review) Tj ET
+0.16 0.16 0.2 rg BT /F1 8 Tf 289 122 Td (updatedAt) Tj ET
+0.12 0.12 0.18 rg BT /F1 8 Tf 40 27 Td (PK = document ID / primary key; FK = reference. Food entries are stored locally on device.) Tj ET
+0.12 0.12 0.18 rg BT /F1 8 Tf 40 14 Td (Community photos are stored by the configured Cloudinary upload preset; only the secure URL is saved in Firestore.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4707
+%%EOF

@@ -1,0 +1,107 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T19:30:00.000Z" agent="GitHub Copilot" version="24.7.17" type="device">
+  <diagram id="app-erd" name="App ERD">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="AI-Based Diet and Health Monitoring — ERD&#xa;Firestore records and local SharedPreferences data" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="1000" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Solid connectors = stored Firestore reference. Dashed connectors = local conceptual relationship; local records are not foreign-key linked to Firebase users." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#546E7A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="78" width="1250" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="auth" value="&lt;b&gt;FIREBASE_AUTH_USER&lt;/b&gt;&lt;br&gt;&lt;hr&gt;PK  uid: String&lt;br&gt;email: String&lt;br&gt;phoneNumber: String&lt;br&gt;emailVerified: Boolean" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="180" width="250" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="users" value="&lt;b&gt;USERS&lt;/b&gt; (Firestore)&lt;br&gt;&lt;hr&gt;PK/FK  uid: String&lt;br&gt;name: String&lt;br&gt;username: String&lt;br&gt;email: String&lt;br&gt;phone: String&lt;br&gt;emailVerified: Boolean&lt;br&gt;createdAt: Timestamp" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="160" width="270" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="usernames" value="&lt;b&gt;USERNAMES&lt;/b&gt; (Firestore)&lt;br&gt;&lt;hr&gt;PK  username: String&lt;br&gt;FK  uid: String&lt;br&gt;username: String" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="750" y="180" width="255" height="145" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="posts" value="&lt;b&gt;COMMUNITY_POSTS&lt;/b&gt; (Firestore)&lt;br&gt;&lt;hr&gt;PK  postId: String&lt;br&gt;FK  uid: String&lt;br&gt;username: String&lt;br&gt;text: String&lt;br&gt;imageUrl: String?&lt;br&gt;createdAt: Timestamp" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFF3E0;strokeColor=#EF6C00;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="440" width="270" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="reactions" value="&lt;b&gt;REACTIONS&lt;/b&gt; (subcollection)&lt;br&gt;&lt;hr&gt;PK  postId + uid&lt;br&gt;FK  postId → COMMUNITY_POSTS&lt;br&gt;FK  uid → FIREBASE_AUTH_USER&lt;br&gt;reaction: String&lt;br&gt;updatedAt: Timestamp" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FCE4EC;strokeColor=#AD1457;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="455" width="275" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="comments" value="&lt;b&gt;COMMENTS&lt;/b&gt; (subcollection)&lt;br&gt;&lt;hr&gt;PK  commentId&lt;br&gt;FK  postId → COMMUNITY_POSTS&lt;br&gt;FK  uid → FIREBASE_AUTH_USER&lt;br&gt;username: String&lt;br&gt;text: String&lt;br&gt;createdAt: Timestamp" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FCE4EC;strokeColor=#AD1457;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="690" width="275" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="ratings" value="&lt;b&gt;APP_RATINGS&lt;/b&gt; (Firestore)&lt;br&gt;&lt;hr&gt;PK/FK  uid: String&lt;br&gt;rating: Int&lt;br&gt;review: String&lt;br&gt;updatedAt: Timestamp" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="720" width="270" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="health" value="&lt;b&gt;HEALTH_PROFILE&lt;/b&gt; (local: HealthData)&lt;br&gt;&lt;hr&gt;PK  device-local profile&lt;br&gt;height_cm: Float&lt;br&gt;weight: Float&lt;br&gt;age: Int&lt;br&gt;sex: String&lt;br&gt;activity_level: Int&lt;br&gt;bmi: Float&lt;br&gt;calories: Float" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#E0F7FA;strokeColor=#00838F;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="155" width="300" height="225" as="geometry"/>
+        </mxCell>
+        <mxCell id="healthhistory" value="&lt;b&gt;HEALTH_HISTORY&lt;/b&gt; (same local store)&lt;br&gt;&lt;hr&gt;PK  date: yyyy-MM-dd&lt;br&gt;bmi: Float&lt;br&gt;weight: Float&lt;br&gt;calories: Float&lt;br&gt;saved: Boolean" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#E0F7FA;strokeColor=#00838F;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="440" width="300" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="food" value="&lt;b&gt;FOOD_LOG&lt;/b&gt; (local: food_tracker)&lt;br&gt;&lt;hr&gt;PK  date: yyyy-MM-dd&lt;br&gt;foods: FoodItem[] (JSON)&lt;br&gt;&lt;br&gt;&lt;b&gt;FoodItem fields&lt;/b&gt;&lt;br&gt;name, calories, carbs, protein,&lt;br&gt;fat, meal" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F1F8E9;strokeColor=#558B2F;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="660" width="300" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="steps" value="&lt;b&gt;DAILY_STEPS&lt;/b&gt; (local: step_counter)&lt;br&gt;&lt;hr&gt;PK  date: yyyy-MM-dd&lt;br&gt;steps: Int&lt;br&gt;baseline: Float&lt;br&gt;&lt;br&gt;Tracking state is stored separately&lt;br&gt;(tracking_active, tracking_mode,&lt;br&gt;tracking_error)." style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDE7F6;strokeColor=#5E35B1;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="660" width="300" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="savedposts" value="&lt;b&gt;SAVED_POST_IDS&lt;/b&gt; (local)&lt;br&gt;&lt;hr&gt;PK  postId: String&lt;br&gt;Stored as a local string set&lt;br&gt;in community_saved_posts&lt;br&gt;(not linked to Firebase uid)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFF3E0;strokeColor=#EF6C00;dashed=1;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="750" y="690" width="255" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="settings" value="&lt;b&gt;APP_SETTINGS&lt;/b&gt; (local: app_settings)&lt;br&gt;&lt;hr&gt;theme: String&lt;br&gt;language: String&lt;br&gt;font_family: String&lt;br&gt;font_scale: Float" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ECEFF1;strokeColor=#546E7A;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="180" width="300" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="derived" value="&lt;b&gt;HEALTH_REPORT&lt;/b&gt; (computed view)&lt;br&gt;&lt;hr&gt;Not stored as a separate entity.&lt;br&gt;Built from HEALTH_PROFILE, HEALTH_HISTORY,&lt;br&gt;FOOD_LOG and DAILY_STEPS." style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F5F5F5;strokeColor=#757575;dashed=1;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="440" width="300" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="external" value="&lt;b&gt;EXTERNAL FOOD DATABASE&lt;/b&gt;&lt;br&gt;&lt;hr&gt;Open Food Facts API&lt;br&gt;barcode lookup: not stored by app&lt;br&gt;Returns food name, nutrition, serving size." style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FAFAFA;strokeColor=#9E9E9E;dashed=1;fontSize=13;align=left;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="900" width="300" height="145" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_auth_users" value="1 : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#2E7D32;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="auth" target="users">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_users_name" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#2E7D32;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="usernames">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_posts" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#2E7D32;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="posts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_post_reactions" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#AD1457;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="posts" target="reactions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_post_comments" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#AD1457;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="posts" target="comments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_ratings" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#F9A825;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="ratings">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_reactions" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#AD1457;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="reactions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_comments" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#AD1457;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="comments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_saved_posts" value="local postId set" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;startArrow=none;strokeColor=#EF6C00;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="savedposts" target="posts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_local_profile_history" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;startArrow=none;strokeColor=#00838F;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="health" target="healthhistory">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_report_health" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;startArrow=none;strokeColor=#757575;" edge="1" parent="1" source="healthhistory" target="derived">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_report_food" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;startArrow=none;strokeColor=#757575;" edge="1" parent="1" source="food" target="derived">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_report_steps" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;startArrow=none;strokeColor=#757575;" edge="1" parent="1" source="steps" target="derived">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer" value="Note: Health profile, food tracking, step counts, saved posts, and preferences are device-local SharedPreferences. They do not have a persisted Firebase uid foreign key in the current implementation." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#455A64;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1010" width="1320" height="55" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

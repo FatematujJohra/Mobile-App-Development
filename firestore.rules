@@ -1,0 +1,99 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /usernames/{username} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn()
+                    && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if signedIn()
+                            && resource.data.uid == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow read, create, update: if signedIn()
+                                  && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    match /appRatings/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+                            && request.auth.uid == userId
+                            && request.resource.data.keys().hasOnly([
+                              'uid', 'rating', 'review', 'updatedAt'
+                            ])
+                            && request.resource.data.uid == request.auth.uid
+                            && request.resource.data.rating is int
+                            && request.resource.data.rating >= 1
+                            && request.resource.data.rating <= 5
+                            && request.resource.data.review is string
+                            && request.resource.data.review.size() <= 1000
+                            && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /communityPosts/{postId} {
+      allow get, list: if signedIn();
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly([
+                      'uid', 'username', 'text', 'imageUrl', 'createdAt'
+                    ])
+                    && request.resource.data.keys().hasAll([
+                      'uid', 'username', 'text', 'createdAt'
+                    ])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.username is string
+                    && request.resource.data.username.size() <= 100
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() <= 5000
+                    && (!('imageUrl' in request.resource.data)
+                        || (request.resource.data.imageUrl is string
+                            && request.resource.data.imageUrl.size() <= 4096))
+                    && (request.resource.data.text.size() > 0
+                        || request.resource.data.get('imageUrl', '').size() > 0)
+                    && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+
+      match /comments/{commentId} {
+        allow get, list: if signedIn();
+        allow create: if signedIn()
+                      && request.resource.data.keys().hasOnly([
+                        'uid', 'username', 'text', 'createdAt'
+                      ])
+                      && request.resource.data.keys().hasAll([
+                        'uid', 'username', 'text', 'createdAt'
+                      ])
+                      && request.resource.data.uid == request.auth.uid
+                      && request.resource.data.username is string
+                      && request.resource.data.username.size() <= 100
+                      && request.resource.data.text is string
+                      && request.resource.data.text.size() > 0
+                      && request.resource.data.text.size() <= 500
+                      && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /reactions/{userId} {
+        allow get, list: if signedIn();
+        allow create, update: if signedIn()
+                              && request.auth.uid == userId
+                              && request.resource.data.keys().hasOnly([
+                                'uid', 'reaction', 'updatedAt'
+                              ])
+                              && request.resource.data.uid == request.auth.uid
+                              && request.resource.data.reaction in [
+                                'like', 'dislike', 'love', 'care', 'sad', 'angry'
+                              ]
+                              && request.resource.data.updatedAt == request.time;
+        allow delete: if signedIn() && request.auth.uid == userId;
+      }
+    }
+  }
+}
